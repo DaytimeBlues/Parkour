@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fox Run | Solo</title>
-<link rel="icon" href="index.png">
-<link rel="stylesheet" href="trailhead.css">
-<script src="trailhead.mjs" type="module"></script>
+<link rel="icon" href="./index.png">
+<link rel="stylesheet" href="./trailhead.css">
+<script src="./trailhead.mjs" type="module"></script>
 </head>
 <body data-step="title">
 <header class="trailbar">
@@ -19,7 +19,7 @@
   <noscript>Enable JavaScript to open the game menu.</noscript>
   <section data-screen="title" aria-labelledby="title-label">
     <h1 id="title-label" tabindex="-1">Fox Run</h1>
-    <p>Run the trails.<br>Claim three bases.</p>
+    <p>Run the trails.<br>Claim five wards.</p>
     <button class="action primary" data-go="menu" type="button">Start</button>
   </section>
   <section data-screen="menu" aria-labelledby="menu-label" hidden>
@@ -32,13 +32,13 @@
   </section>
   <section data-screen="animal" aria-labelledby="animal-label" hidden>
     <h1 id="animal-label" tabindex="-1">Pick an animal</h1>
-    <p class="quiet">Winter Ink looks different but plays like Fox.</p>
-    <form method="get" action="index.html" id="launch">
+    <p class="quiet">Northwoods Fox and Winter Ink look different but use the same controls.</p>
+    <form method="get" action="./index.html" id="launch">
       <fieldset aria-label="Choose an animal">
         <label class="animal fox">
           <span class="portrait" aria-hidden="true"></span>
           <input type="radio" name="animal" value="fox" required checked>
-          <span>Fox</span>
+          <span>Northwoods Fox</span>
         </label>
         <label class="animal deer">
           <span class="portrait" aria-hidden="true"></span>
@@ -58,7 +58,8 @@
     <h1 id="options-label" tabindex="-1">Options</h1>
     <label class="toggle"><input id="large" type="checkbox"> Larger menu text</label>
     <label class="toggle"><input id="calm" type="checkbox"> Reduce menu motion</label>
-    <p class="quiet">These change this menu, not the game.</p>
+    <p class="quiet">These two options change the menu only.</p>
+    <p class="quiet">Local practice only. Sprint starts off.</p>
   </section>
   <section data-screen="help" aria-labelledby="help-label" hidden>
     <h1 id="help-label" tabindex="-1">How to play</h1>
@@ -69,7 +70,7 @@
     </dl>
     <p class="quiet">Right drag to look around. Scroll to zoom. V resets the view.</p>
   </section>
-  <footer><button id="help" type="button" data-go="help">How to play</button> <a href="credits.txt" class="quiet">Credits</a></footer>
+  <footer><button id="help" type="button" data-go="help">How to play</button></footer>
 </main>
 </body>
 </html>
