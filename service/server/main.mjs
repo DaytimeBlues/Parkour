@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { createServer as createSecureServer } from 'node:https';
 import { createPreviewAccess, loadPreviewRelease } from './preview-policy.mjs';
+import { serveSolo, soloName } from './solo-assets.mjs';
 import { gateRenderRequest } from './render-layer.mjs';
 import { PublicHostAuth, renderPublicConfig, loadPublicRelease, publicMap, publicScene, publicController, hostTTL } from './public-preview.mjs';
 import { createHash, randomUUID } from 'node:crypto';
@@ -413,6 +414,8 @@ async function handleRequest(req, res) {
       await api(req, res, path);
     } else if (!['GET', 'HEAD'].includes(req.method)) {
       throw failure(405, 'Use GET');
+    } else if (publicMode && soloName(req.url)) {
+      await serveSolo(req,res);
     } else if (path.startsWith('/play/')) {
       if (publicMode) {
         const file=publicRelease.asset(path);

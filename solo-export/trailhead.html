@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fox Run | Solo</title>
+<link rel="icon" href="index.png">
+<link rel="stylesheet" href="trailhead.css">
+<script src="trailhead.mjs" type="module"></script>
+</head>
+<body data-step="title">
+<header class="trailbar">
+  <a href="./" class="brand" aria-label="Fox Run home">Fox Run</a>
+  <span>Solo practice</span>
+  <button id="back" type="button" hidden>Back <kbd>Esc</kbd></button>
+</header>
+<main>
+  <div class="landscape" aria-hidden="true"></div>
+  <noscript>Enable JavaScript to open the game menu.</noscript>
+  <section data-screen="title" aria-labelledby="title-label">
+    <h1 id="title-label" tabindex="-1">Fox Run</h1>
+    <p>Run the trails.<br>Claim three bases.</p>
+    <button class="action primary" data-go="menu" type="button">Start</button>
+  </section>
+  <section data-screen="menu" aria-labelledby="menu-label" hidden>
+    <h1 id="menu-label" tabindex="-1">Play Fox Run</h1>
+    <div class="actions">
+      <button class="action primary" data-go="animal" type="button">New Game</button>
+      <button class="action secondary" data-go="options" type="button">Options</button>
+    </div>
+    <p class="quiet">Play on this computer. No room code or sign-in.</p>
+  </section>
+  <section data-screen="animal" aria-labelledby="animal-label" hidden>
+    <h1 id="animal-label" tabindex="-1">Pick an animal</h1>
+    <p class="quiet">Winter Ink looks different but plays like Fox.</p>
+    <form method="get" action="index.html" id="launch">
+      <fieldset aria-label="Choose an animal">
+        <label class="animal fox">
+          <span class="portrait" aria-hidden="true"></span>
+          <input type="radio" name="animal" value="fox" required checked>
+          <span>Fox</span>
+        </label>
+        <label class="animal deer">
+          <span class="portrait" aria-hidden="true"></span>
+          <input type="radio" name="animal" value="deer" required>
+          <span>Deer</span>
+        </label>
+        <label class="animal winter">
+          <span class="portrait" aria-hidden="true"></span>
+          <input type="radio" name="animal" value="winter" required>
+          <span>Winter Ink</span>
+        </label>
+      </fieldset>
+      <button class="action primary" type="submit">Play</button>
+    </form>
+  </section>
+  <section data-screen="options" aria-labelledby="options-label" hidden>
+    <h1 id="options-label" tabindex="-1">Options</h1>
+    <label class="toggle"><input id="large" type="checkbox"> Larger menu text</label>
+    <label class="toggle"><input id="calm" type="checkbox"> Reduce menu motion</label>
+    <p class="quiet">These change this menu, not the game.</p>
+  </section>
+  <section data-screen="help" aria-labelledby="help-label" hidden>
+    <h1 id="help-label" tabindex="-1">How to play</h1>
+    <dl>
+      <div><dt>Move</dt><dd>WASD or the arrow keys.</dd></div>
+      <div><dt>Jump</dt><dd>Space. Press again for wings.</dd></div>
+      <div><dt>Claim</dt><dd>Stand at a base for three seconds.</dd></div>
+    </dl>
+    <p class="quiet">Right drag to look around. Scroll to zoom. V resets the view.</p>
+  </section>
+  <footer><button id="help" type="button" data-go="help">How to play</button> <a href="credits.txt" class="quiet">Credits</a></footer>
+</main>
+</body>
+</html>

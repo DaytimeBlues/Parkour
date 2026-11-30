@@ -9,6 +9,7 @@ RUN unzip -j /tmp/godot.zip 'Godot_v4.7.2-stable_linux.x86_64' -d /opt && chmod 
 WORKDIR /app
 COPY service/ service/
 COPY public-export/ public-export/
+COPY solo-export/ solo-export/
 COPY vendor/ vendor/
 COPY public-authority.pck prepare-release.sh start-release.sh RELEASE-FILES.sha256 ws-pins.sha256 ./
 COPY Dockerfile .dockerignore THIRD_PARTY.md ./
@@ -22,6 +23,7 @@ COPY --from=verified /opt/godot-notices/ /usr/share/doc/fox-godot/
 WORKDIR /app
 COPY --from=verified /app/service/ service/
 COPY --from=verified /app/public-export/ public-export/
+COPY --from=verified /app/solo-export/ solo-export/
 COPY --from=verified /app/public-authority.pck /app/start-release.sh /app/THIRD_PARTY.md ./
 ENV FOX_PUBLIC_GODOT_BIN=/opt/Godot_v4.7.2-stable_linux.x86_64
 USER node

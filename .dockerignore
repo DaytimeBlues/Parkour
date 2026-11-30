@@ -24,3 +24,14 @@
 !vendor/ws-LICENSE.txt
 !engine
 !engine/godot-wasm.gz.*
+
+!solo-export
+!solo-export/credits.txt
+!solo-export/index.audio.position.worklet.js
+!solo-export/index.audio.worklet.js
+!solo-export/index.html
+!solo-export/index.pck
+!solo-export/index.png
+!solo-export/trailhead.css
+!solo-export/trailhead.html
+!solo-export/trailhead.mjs

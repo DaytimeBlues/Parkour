@@ -1,3 +1,4 @@
+import {soloName} from './solo-assets.mjs';
 // Pure contract. This module deliberately exposes no start function and binds no port.
 const hostname = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.onrender\.com$/;
 const validDigest = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
@@ -63,6 +64,7 @@ export function gateRenderRequest(contract, req, {upgrade=false}={}) {
   if (!['GET','HEAD'].includes(req.method)) reject('Unsupported method',405);
   if (raw==='/' || raw==='/teacher' || raw==='/classroom.mjs' || raw==='/classroom.css') return 'lobby';
   if (raw==='/health') return 'health';
+  if (soloName(raw)) return 'solo';
   if (/^\/play\/(?:index\.(?:html|js|pck|wasm))?$/.test(raw)) return 'protected-asset';
   reject('Unapproved route',404);
 }
