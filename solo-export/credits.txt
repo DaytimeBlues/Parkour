@@ -1,11 +1,10 @@
-Fox Run: Moonwatch Frontier
+Fox Run: Skyward Solo
 
 Original gameplay, route, UI, star field, animated wing assembly and map presentation: Fox Run project.
 Fox and Deer motion and base meshes: Quaternius, Ultimate Animated Animal Pack (CC0), adapted by the Fox Run project.
 Northwoods Fox visual variation, Lantern Woods props, ward ornaments, and Creek Ferry Bell and Skyward Wind Harp: Fox Run project, authored with Meshy and adapted for in-game use.
 Tree and forest atlas: KayKit Forest Nature Pack by Kay Lousberg (CC0).
 Creek pebbles: Ganges River Pebbles by Amal Kumar / Poly Haven (CC0), modified.
-Creek ripple texture: Tidewater for Unity by OutOfTokensStudio, licensed game-build inclusion; no standalone asset rights granted.
 https://quaternius.com/packs/ultimateanimatedanimals.html
 https://kaylousberg.com/game-assets
 https://polyhaven.com/a/ganges_river_pebbles
