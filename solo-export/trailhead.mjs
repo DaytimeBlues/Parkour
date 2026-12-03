@@ -6,7 +6,7 @@ const screens=[...document.querySelectorAll('[data-screen]')];
 const mode=()=>location.hash.startsWith('#go-')&&steps.has(location.hash.slice(4))?location.hash.slice(4):'title';
 const dataKey='fox-run-solo-trailhead-v1';
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let current=mode(), helpFrom='title', saved={};
+let current=mode(), saved={};
 try{saved=localStorage.getItem(dataKey)?JSON.parse(localStorage.getItem(dataKey))??{}:{};}catch{}
 const launch=byId('launch');
 const choiceKey='fox-run-solo-trailhead-animal';
@@ -14,10 +14,12 @@ try{
  const remembered=sessionStorage.getItem(choiceKey);
  if(['fox','deer','winter'].includes(remembered))launch.elements.animal.value=remembered;
 }catch{}
-launch.addEventListener('submit',()=>{
+function rememberChoice(){
  const animal=launch.elements.animal.value;
  if(['fox','deer','winter'].includes(animal))try{sessionStorage.setItem(choiceKey,animal);}catch{}
-});
+}
+launch.addEventListener('change',rememberChoice);
+launch.addEventListener('submit',rememberChoice);
 const large=byId('large'),calm=byId('calm');
 large.checked=saved.large===true;
 calm.checked=motion.matches||saved.calm===true;
@@ -39,12 +41,19 @@ function render(focus){
 }
 function go(next,method='pushState'){
  if(!steps.has(next)||next===current)return;
- if(next==='help')helpFrom=current;
+ const state=next==='help'?{helpFrom:current}:null;
  current=next;
- if(method)history[method](null,'',next==='title'?'./':'#go-'+next);
+ if(method)history[method](state,'',next==='title'?'./':'#go-'+next);
  render(true);
 }
-function back(){if(current!=='title')go(current==='help'?helpFrom:path[current]||'title','replaceState');}
+function back(){
+ const previous=history.state?.helpFrom;
+ if(current==='help'&&steps.has(previous)&&previous!=='help'){
+  history.back();
+  return;
+ }
+ if(current!=='title')go(path[current]||'title','replaceState');
+}
 for(const button of document.querySelectorAll('[data-go]'))button.addEventListener('click',()=>go(button.dataset.go));
 byId('back').addEventListener('click',back);
 window.addEventListener('popstate',()=>go(mode(),null));
